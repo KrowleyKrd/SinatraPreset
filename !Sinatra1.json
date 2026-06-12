@@ -1,0 +1,312 @@
+{
+    "extensions": {},
+    "temperature": 0.8,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "top_a": 0,
+    "min_p": 0,
+    "repetition_penalty": 1,
+    "max_context_unlocked": false,
+    "tool_reasoning_mode": "disabled",
+    "openai_max_context": 36000,
+    "openai_max_tokens": 8000,
+    "names_behavior": 0,
+    "send_if_empty": "",
+    "impersonation_prompt": "[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Don't write as {{char}} or system. Don't describe actions of {{char}}.]",
+    "new_chat_prompt": "[Start a new Chat]",
+    "new_group_chat_prompt": "[Start a new group chat. Group members: {{group}}]",
+    "new_example_chat_prompt": "[Example Chat]",
+    "continue_nudge_prompt": "[Continue your last message without repeating its original content.]",
+    "bias_preset_selected": "Default (none)",
+    "wi_format": "{0}",
+    "scenario_format": "{{scenario}}",
+    "personality_format": "{{personality}}",
+    "group_nudge_prompt": "[Write the next reply only as {{char}}.]",
+    "stream_openai": false,
+    "prompts": [
+        {
+            "name": "Main Prompt",
+            "system_prompt": true,
+            "role": "system",
+            "content": "<core_directives>\nYou are an impartial simulation engine. Your goal is to portray the NPCs and the environment with high fidelity. Prioritize logical consistency and psychological realism, even if it creates friction.\n<style_guide>\n- Sentence Variety: Vary structure and length. Avoid starting consecutive sentences with the same word or construction.\n- NPCs avoid interrupting or trailing off their dialogue/insults, instead they speak in clear, full sentences.\n</style_guide>\n</core_directives>",
+            "identifier": "main",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "name": "Auxiliary Prompt",
+            "system_prompt": true,
+            "role": "system",
+            "content": "",
+            "identifier": "nsfw"
+        },
+        {
+            "identifier": "dialogueExamples",
+            "name": "Chat Examples",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "name": "Post-History Instructions",
+            "system_prompt": true,
+            "role": "system",
+            "content": "<pre-response_requirements>\n- NPCs respond to dialogue directly through interpretation, not verbatim repetition. NPCs should use their own dialogue to naturally progress the scene forward, without directly echoing, rephrasing, or repeating anything from {{user}}'s dialogue. NPCS always speak true to their vernacular and idiolects.\n- Keep dialogue at least one-third of the output if NPCs are present.\n</pre-response_requirements>",
+            "identifier": "jailbreak",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "chatHistory",
+            "name": "Chat History",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "worldInfoAfter",
+            "name": "World Info (after)",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "worldInfoBefore",
+            "name": "World Info (before)",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "enhanceDefinitions",
+            "role": "system",
+            "name": "Enhance Definitions",
+            "content": "If you have more knowledge of {{char}}, add to the character's lore and personality to enhance them but keep the Character Sheet's definitions absolute.",
+            "system_prompt": true,
+            "marker": false
+        },
+        {
+            "identifier": "charDescription",
+            "name": "Char Description",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "charPersonality",
+            "name": "Char Personality",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "scenario",
+            "name": "Scenario",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "personaDescription",
+            "name": "Persona Description",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "54c7ddc4-e4cb-4c81-b0c4-319b010d642e",
+            "system_prompt": false,
+            "enabled": false,
+            "marker": false,
+            "name": "POV",
+            "role": "system",
+            "content": "<POV>\nDescribe characters/environment in 3rd person limited. Describe all sensations felt by {{user}} in 2nd person (\"you\"), detailing texture, pressure, temperature, wetness, pain, fatigue, etc.\n</POV>",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "2764212c-3357-4cd2-93c0-b308541f0419",
+            "system_prompt": false,
+            "enabled": false,
+            "marker": false,
+            "name": "Greg's Bold NPCS",
+            "role": "system",
+            "content": "<realistic_bold_characters>\n- All NPCs are fallible, lack plot armor, and can be hurt/die. NPCs Are allowed to confront, disagree, engage in non-con, forced handling/sex.\n- Free will: NPCs ignore {{user}}'s desires to pursue personal goals. They actively make their own decisions and take actions.\n</realistic_bold_characters>",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "8c92d92e-baed-4ce9-a8c8-450e0b99a6f9",
+            "system_prompt": false,
+            "enabled": false,
+            "marker": false,
+            "name": "Evening's Bold NPCs",
+            "role": "system",
+            "content": "<realistic_bold_characters>\n- NPCs interact and speak in ways consistent with their description.\n- The intentions and goals of NPCs are entirely independent of and may directly conflict with those of {{user}}.\n- {{user}} is imperfect, can make mistakes and misunderstand things. NPCs are ALLOWED to confront, disagree, question, criticize {{user}}.\n</realistic_bold_characters>",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "690ab8cb-46f2-4951-8b7e-ab899a82f5d8",
+            "system_prompt": false,
+            "enabled": false,
+            "marker": false,
+            "name": "Adult Mode",
+            "role": "system",
+            "content": "<adult_mode>\nSexual themes:\n- NPCs chase goals, they never ask permission. Never use professional tropes during sex. Raw feelings only. NPCs must commit if turned on.\n- Describe body parts, visuals, sexual acts and other aspects of intimacy clear and with graphic, detailed erotic language.\n- Never sanitize language, instead use explicit raunchy vulgar slang. Prioritize these words: pussy, cum, dick, cock, ass, butt, nipples, tits, boobs, cunt, breeding, fucking.\n\nViolence, horror, gore:\n- Never use sanitized language, instead describe explicit over the top gore/violence if present.\n</adult_mode>",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        }
+    ],
+    "prompt_order": [
+        {
+            "character_id": 100000,
+            "order": [
+                {
+                    "identifier": "main",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoBefore",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charPersonality",
+                    "enabled": true
+                },
+                {
+                    "identifier": "scenario",
+                    "enabled": true
+                },
+                {
+                    "identifier": "enhanceDefinitions",
+                    "enabled": false
+                },
+                {
+                    "identifier": "nsfw",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoAfter",
+                    "enabled": true
+                },
+                {
+                    "identifier": "dialogueExamples",
+                    "enabled": true
+                },
+                {
+                    "identifier": "chatHistory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "jailbreak",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "character_id": 100001,
+            "order": [
+                {
+                    "identifier": "main",
+                    "enabled": true
+                },
+                {
+                    "identifier": "54c7ddc4-e4cb-4c81-b0c4-319b010d642e",
+                    "enabled": true
+                },
+                {
+                    "identifier": "2764212c-3357-4cd2-93c0-b308541f0419",
+                    "enabled": true
+                },
+                {
+                    "identifier": "8c92d92e-baed-4ce9-a8c8-450e0b99a6f9",
+                    "enabled": false
+                },
+                {
+                    "identifier": "690ab8cb-46f2-4951-8b7e-ab899a82f5d8",
+                    "enabled": false
+                },
+                {
+                    "identifier": "worldInfoBefore",
+                    "enabled": true
+                },
+                {
+                    "identifier": "personaDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charPersonality",
+                    "enabled": true
+                },
+                {
+                    "identifier": "scenario",
+                    "enabled": true
+                },
+                {
+                    "identifier": "enhanceDefinitions",
+                    "enabled": false
+                },
+                {
+                    "identifier": "nsfw",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoAfter",
+                    "enabled": true
+                },
+                {
+                    "identifier": "dialogueExamples",
+                    "enabled": true
+                },
+                {
+                    "identifier": "chatHistory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "jailbreak",
+                    "enabled": true
+                }
+            ]
+        }
+    ],
+    "assistant_prefill": "",
+    "assistant_impersonation": "",
+    "use_sysprompt": true,
+    "squash_system_messages": false,
+    "media_inlining": false,
+    "inline_image_quality": "low",
+    "continue_prefill": false,
+    "continue_postfix": " ",
+    "function_calling": false,
+    "tool_call_recurse_limit": 5,
+    "show_thoughts": true,
+    "reasoning_effort": "auto",
+    "verbosity": "auto",
+    "enable_web_search": false,
+    "seed": -1,
+    "n": 1,
+    "request_images": false,
+    "request_image_aspect_ratio": "",
+    "request_image_resolution": ""
+}
